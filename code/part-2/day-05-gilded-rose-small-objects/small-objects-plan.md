@@ -65,21 +65,10 @@ Notes:
 
 ---
 
-## Phase 3 — Dependency inversion, test-first
+## Phase 3 — Write-up and PR
 
-Today `GildedRose` builds the item objects itself through `_wrap`, so it depends on every concrete class. Invert it: `GildedRose` depends only on "something that turns an `Item` into an object with `update()`", and the caller can pass that in.
-
-Red-green cycle, `test:` then `feat:` commits:
-1. `test:` a new test passes `GildedRose(items, wrap=fake_wrap)` where `fake_wrap` returns a stub that records that `update()` was called, and asserts it was called once per item. Fails (no `wrap` parameter).
-2. `feat:` `GildedRose.__init__(self, items, wrap=_wrap)`; `update_quality` uses `self.wrap`. All 23 old tests still pass unchanged, because the default is the real factory.
-3. `refactor:` if it helps, type the dependency with a `typing.Protocol` (`class Updatable(Protocol): def update(self) -> None: ...`) so the abstraction has a name.
-
----
-
-## Phase 4 — Write-up and PR
-
-- `README.md` (project): Starting point (copied from Day 4), Setup/Run, "Day 4 vs Sandi Metz" (Phase 1 table), "Refactoring log" (Phase 2 table with commit hashes), "Adding an item type" (the OCP result), "Dependency inversion" (Phase 3), coverage from a real run.
-- `NOTES.md`: one line per design decision (the thin base class over a template, Conjured prefix in `_wrap`, the `wrap` parameter).
+- `README.md` (project): Starting point (copied from Day 4), Setup/Run, "Day 4 vs Sandi Metz" (Phase 1 table), "Refactoring log" (Phase 2 table with commit hashes), "Adding an item type" (the OCP result), coverage from a real run.
+- `NOTES.md`: one line per design decision (the thin base class over a template, Conjured prefix in `_wrap`).
 - `part-2/day-05-object-oriented-design.md`: links to code and README; key learnings (single responsibility, dependency inversion, OCP, Tell Don't Ask), the OCP note from your own past work, reflection and AI use are in your own words.
 - Root `README.md`: add the Day 5 row under Part 2.
 - Push the branch and open one PR for the day.
@@ -91,4 +80,4 @@ Red-green cycle, `test:` then `feat:` commits:
 - `pytest -q` green at every commit (`git rebase -x "cd code/part-2/day-05-gilded-rose-small-objects && venv/bin/pytest -q" main` re-checks the whole history at the end).
 - `pytest --cov --cov-report=term-missing`: no partial branches before Phase 2 starts and after it ends.
 - `python texttest_fixture.py 30` gives the same output before and after (save it to a file at the start and `diff` at the end).
-- `git log --oneline` reads as the story: the copy, the named refactorings one class at a time, then the dependency-inversion test/feat pair.
+- `git log --oneline` reads as the story: the copy, then the named refactorings one class at a time.
