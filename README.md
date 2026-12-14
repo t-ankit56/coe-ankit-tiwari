@@ -24,3 +24,4 @@
 
 | Day | Topic | Write-up | Code |
 | --- | --- | --- | --- |
+| 4 | Refactoring Legacy Code Safely | [day-04](part-2/day-04-refactoring-legacy-code.md) | [Gilded Rose kata](code/part-2/day-04-gilded-rose/) |
