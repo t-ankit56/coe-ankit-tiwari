@@ -12,9 +12,10 @@ class GildedRose(object):
 
     def update_quality(self):
         for item in self.items:
+            if item.name == SULFURAS:
+                continue
             if item.name != AGED_BRIE and item.name != BACKSTAGE_PASSES:
-                if item.name != SULFURAS:
-                    _decrease_quality(item)
+                _decrease_quality(item)
             else:
                 _increase_quality(item)
                 if item.name == BACKSTAGE_PASSES:
@@ -22,13 +23,11 @@ class GildedRose(object):
                         _increase_quality(item)
                     if item.sell_in < 6:
                         _increase_quality(item)
-            if item.name != SULFURAS:
-                item.sell_in = item.sell_in - 1
+            item.sell_in = item.sell_in - 1
             if item.sell_in < 0:
                 if item.name != AGED_BRIE:
                     if item.name != BACKSTAGE_PASSES:
-                        if item.name != SULFURAS:
-                            _decrease_quality(item)
+                        _decrease_quality(item)
                     else:
                         item.quality = item.quality - item.quality
                 else:
