@@ -71,3 +71,9 @@ def test_sulfuras_never_changes_after_sell_date():
     item = update("Sulfuras, Hand of Ragnaros", sell_in=-1, quality=80)
 
     assert (item.sell_in, item.quality) == (-1, 80)
+
+
+def test_backstage_passes_gain_one_quality_more_than_ten_days_out():
+    item = update("Backstage passes to a TAFKAL80ETC concert", sell_in=11, quality=20)
+
+    assert (item.sell_in, item.quality) == (10, 21)
