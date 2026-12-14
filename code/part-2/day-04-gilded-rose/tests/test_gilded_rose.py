@@ -65,3 +65,9 @@ def test_sulfuras_never_changes():
     item = update("Sulfuras, Hand of Ragnaros", sell_in=5, quality=80)
 
     assert (item.sell_in, item.quality) == (5, 80)
+
+
+def test_sulfuras_never_changes_after_sell_date():
+    item = update("Sulfuras, Hand of Ragnaros", sell_in=-1, quality=80)
+
+    assert (item.sell_in, item.quality) == (-1, 80)
