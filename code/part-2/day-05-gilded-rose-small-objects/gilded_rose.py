@@ -13,16 +13,7 @@ class GildedRose(object):
 
     def update_quality(self):
         for item in self.items:
-            if item.name == SULFURAS:
-                Sulfuras(item).update()
-            elif item.name == AGED_BRIE:
-                AgedBrie(item).update()
-            elif item.name == BACKSTAGE_PASSES:
-                BackstagePass(item).update()
-            elif item.name.startswith(CONJURED):
-                ConjuredItem(item).update()
-            else:
-                NormalItem(item).update()
+            _wrap(item).update()
 
 
 class InventoryItem:
@@ -87,14 +78,17 @@ class Sulfuras(InventoryItem):
         pass
 
 
-def _increase_quality(item):
-    if item.quality < 50:
-        item.quality = item.quality + 1
+ITEM_CLASSES = {
+    SULFURAS: Sulfuras,
+    AGED_BRIE: AgedBrie,
+    BACKSTAGE_PASSES: BackstagePass,
+}
 
 
-def _decrease_quality(item):
-    if item.quality > 0:
-        item.quality = item.quality - 1
+def _wrap(item):
+    if item.name.startswith(CONJURED):
+        return ConjuredItem(item)
+    return ITEM_CLASSES.get(item.name, NormalItem)(item)
 
 
 class Item:
