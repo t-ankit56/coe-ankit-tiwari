@@ -53,3 +53,9 @@ def test_aged_brie_gains_two_quality_after_sell_date():
     item = update("Aged Brie", sell_in=0, quality=10)
 
     assert (item.sell_in, item.quality) == (-1, 12)
+
+
+def test_aged_brie_quality_stops_at_fifty_when_gaining_twice():
+    item = update("Aged Brie", sell_in=0, quality=49)
+
+    assert (item.sell_in, item.quality) == (-1, 50)
