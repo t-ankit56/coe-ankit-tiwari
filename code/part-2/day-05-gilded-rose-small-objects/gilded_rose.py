@@ -16,7 +16,7 @@ class GildedRose(object):
             if item.name == SULFURAS:
                 continue
             if item.name == AGED_BRIE:
-                _update_aged_brie(item)
+                AgedBrie(item).update()
             elif item.name == BACKSTAGE_PASSES:
                 _update_backstage_passes(item)
             elif item.name.startswith(CONJURED):
@@ -48,6 +48,15 @@ class NormalItem(InventoryItem):
             self._decrease_quality()
 
 
+class AgedBrie(InventoryItem):
+
+    def update(self):
+        self._increase_quality()
+        self.item.sell_in = self.item.sell_in - 1
+        if self.item.sell_in < 0:
+            self._increase_quality()
+
+
 def _update_conjured_item(item):
     _decrease_quality(item)
     _decrease_quality(item)
@@ -55,13 +64,6 @@ def _update_conjured_item(item):
     if item.sell_in < 0:
         _decrease_quality(item)
         _decrease_quality(item)
-
-
-def _update_aged_brie(item):
-    _increase_quality(item)
-    item.sell_in = item.sell_in - 1
-    if item.sell_in < 0:
-        _increase_quality(item)
 
 
 def _update_backstage_passes(item):
