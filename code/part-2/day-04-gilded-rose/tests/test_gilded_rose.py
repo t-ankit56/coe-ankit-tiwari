@@ -17,3 +17,9 @@ def test_normal_item_quality_never_drops_below_zero():
     item = update("foo", sell_in=5, quality=0)
 
     assert (item.sell_in, item.quality) == (4, 0)
+
+
+def test_normal_item_loses_two_quality_on_sell_date():
+    item = update("foo", sell_in=0, quality=10)
+
+    assert (item.sell_in, item.quality) == (-1, 8)
