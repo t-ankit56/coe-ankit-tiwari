@@ -1,12 +1,12 @@
 # Part 2 · Day 4 — Refactoring Legacy Code Safely
 
-**Date completed:** 2026-12-14 · **Time spent:** _(fill in)_
+**Date completed:** 2026-12-14 · **Time spent:** ~ 4 hours
 
 ## Success criteria
 
 | Criterion (copied from the planner) | Done? | Evidence (link or section below) |
 | --- | --- | --- |
-| Explains what refactoring is and is not | _(fill in)_ | [Key learnings](#key-learnings) |
+| Explains what refactoring is and is not | Yes | [Key learnings](#key-learnings) |
 | Writes characterisation tests before changing code | Yes | [Exercise 1](#exercise-1-characterisation-tests) · [README](../code/part-2/day-04-gilded-rose/README.md#tests) |
 | Refactors in small steps with tests green throughout | Yes | [Exercise 2](#exercise-2-refactor-in-small-steps) · [README](../code/part-2/day-04-gilded-rose/README.md#refactoring-log) |
 | Names the smell and refactoring for each step | Yes | [Exercise 2](#exercise-2-refactor-in-small-steps) |
@@ -16,19 +16,22 @@
 
 ### Refactoring: what it is and is not
 
-_(your own words)_
+
+Refactoring means changing the structure of the code without changing what it does. It is meant to write clean code with better design which is readable. The tests must stay green after every step, and if one goes red the step was not a refactoring. It is not adding a feature, fixing a bug or rewriting the code in one go.
 
 ### Characterisation tests
 
-_(your own words)_
+In characterisation tests we record what the code does today before refactoring it. These tests are important because while refactoring we do not want any behavior to change.
 
 ### Code smells
 
-_(your own words)_
+The smells I found in the legacy code:
 
-### Named refactorings
+- **Magic strings:** the full item names were typed out in eight places.
+- **Duplicated conditional:** the `quality < 50` and `quality > 0` checks were repeated before every change to quality.
+- **Deep nesting:** up to six levels of `if`, with Sulfuras special-cased in three places.
+- **Long method:** one loop handled every item type through negated checks like `!= "Aged Brie" and != "Backstage passes..."`.
 
-_(your own words)_
 
 ## Exercises
 
@@ -71,15 +74,16 @@ $ pytest -q
 
 ## Reflection
 
-_How I knew each step was safe (for the CoE call): your own words._
+Characterisation tests should always precede refactoring. 
+I checked that the tests are actually catching mistakes by changing the code temporarily.
+Every step was small and manageable so that a hidden bug might not pass through.
+This was a good exercise making me understand the correct method of refactoring and dealing with legacy code, and how to identify what to refactor.
+
 
 ## AI use
 
-_(your own words)_
-
-## Open questions
-
-- _(add any)_
+- **Claude Code:** set up the project (venv, pytest config and the legacy code from Emily Bache's repo), and wrote the step-by-step plan ([gilded-rose-plan.md](../code/part-2/day-04-gilded-rose/gilded-rose-plan.md)) with me.
+- **Claude Code:** wrote the tests, the refactoring and the Conjured feature one step at a time. I approved each step before it was made, and every step was committed separately.
 
 ## Changes after review
 
