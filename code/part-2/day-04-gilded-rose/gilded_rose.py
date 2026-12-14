@@ -14,24 +14,30 @@ class GildedRose(object):
         for item in self.items:
             if item.name == SULFURAS:
                 continue
-            if item.name != AGED_BRIE and item.name != BACKSTAGE_PASSES:
+            if item.name == AGED_BRIE:
+                _update_aged_brie(item)
+                continue
+            if item.name != BACKSTAGE_PASSES:
                 _decrease_quality(item)
             else:
                 _increase_quality(item)
-                if item.name == BACKSTAGE_PASSES:
-                    if item.sell_in < 11:
-                        _increase_quality(item)
-                    if item.sell_in < 6:
-                        _increase_quality(item)
+                if item.sell_in < 11:
+                    _increase_quality(item)
+                if item.sell_in < 6:
+                    _increase_quality(item)
             item.sell_in = item.sell_in - 1
             if item.sell_in < 0:
-                if item.name != AGED_BRIE:
-                    if item.name != BACKSTAGE_PASSES:
-                        _decrease_quality(item)
-                    else:
-                        item.quality = item.quality - item.quality
+                if item.name != BACKSTAGE_PASSES:
+                    _decrease_quality(item)
                 else:
-                    _increase_quality(item)
+                    item.quality = item.quality - item.quality
+
+
+def _update_aged_brie(item):
+    _increase_quality(item)
+    item.sell_in = item.sell_in - 1
+    if item.sell_in < 0:
+        _increase_quality(item)
 
 
 def _increase_quality(item):
