@@ -13,7 +13,11 @@ class GildedRose(object):
 
     def update_quality(self):
         for item in self.items:
-            _wrap(item).update()
+            if item.name.startswith(CONJURED):
+                item_class = ConjuredItem
+            else:
+                item_class = ITEM_CLASSES.get(item.name, NormalItem)
+            item_class(item).update()
 
 
 class InventoryItem:
@@ -83,12 +87,6 @@ ITEM_CLASSES = {
     AGED_BRIE: AgedBrie,
     BACKSTAGE_PASSES: BackstagePass,
 }
-
-
-def _wrap(item):
-    if item.name.startswith(CONJURED):
-        return ConjuredItem(item)
-    return ITEM_CLASSES.get(item.name, NormalItem)(item)
 
 
 class Item:
