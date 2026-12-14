@@ -35,3 +35,9 @@ def test_normal_item_quality_stops_at_zero_when_dropping_twice():
     item = update("foo", sell_in=0, quality=1)
 
     assert (item.sell_in, item.quality) == (-1, 0)
+
+
+def test_aged_brie_gains_one_quality_before_sell_date():
+    item = update("Aged Brie", sell_in=5, quality=10)
+
+    assert (item.sell_in, item.quality) == (4, 11)
