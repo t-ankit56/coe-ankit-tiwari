@@ -20,7 +20,7 @@ class GildedRose(object):
             elif item.name == BACKSTAGE_PASSES:
                 BackstagePass(item).update()
             elif item.name.startswith(CONJURED):
-                _update_conjured_item(item)
+                ConjuredItem(item).update()
             else:
                 NormalItem(item).update()
 
@@ -70,13 +70,15 @@ class BackstagePass(InventoryItem):
             self.item.quality = self.item.quality - self.item.quality
 
 
-def _update_conjured_item(item):
-    _decrease_quality(item)
-    _decrease_quality(item)
-    item.sell_in = item.sell_in - 1
-    if item.sell_in < 0:
-        _decrease_quality(item)
-        _decrease_quality(item)
+class ConjuredItem(InventoryItem):
+
+    def update(self):
+        self._decrease_quality()
+        self._decrease_quality()
+        self.item.sell_in = self.item.sell_in - 1
+        if self.item.sell_in < 0:
+            self._decrease_quality()
+            self._decrease_quality()
 
 
 def _increase_quality(item):
