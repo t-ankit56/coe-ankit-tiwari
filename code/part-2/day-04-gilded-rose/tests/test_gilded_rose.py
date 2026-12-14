@@ -95,3 +95,9 @@ def test_backstage_passes_gain_three_quality_five_days_out():
     item = update("Backstage passes to a TAFKAL80ETC concert", sell_in=5, quality=20)
 
     assert (item.sell_in, item.quality) == (4, 23)
+
+
+def test_backstage_passes_gain_three_quality_one_day_out():
+    item = update("Backstage passes to a TAFKAL80ETC concert", sell_in=1, quality=20)
+
+    assert (item.sell_in, item.quality) == (0, 23)
