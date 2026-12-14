@@ -22,14 +22,30 @@ class GildedRose(object):
             elif item.name.startswith(CONJURED):
                 _update_conjured_item(item)
             else:
-                _update_normal_item(item)
+                NormalItem(item).update()
 
 
-def _update_normal_item(item):
-    _decrease_quality(item)
-    item.sell_in = item.sell_in - 1
-    if item.sell_in < 0:
-        _decrease_quality(item)
+class InventoryItem:
+
+    def __init__(self, item):
+        self.item = item
+
+    def _increase_quality(self):
+        if self.item.quality < 50:
+            self.item.quality = self.item.quality + 1
+
+    def _decrease_quality(self):
+        if self.item.quality > 0:
+            self.item.quality = self.item.quality - 1
+
+
+class NormalItem(InventoryItem):
+
+    def update(self):
+        self._decrease_quality()
+        self.item.sell_in = self.item.sell_in - 1
+        if self.item.sell_in < 0:
+            self._decrease_quality()
 
 
 def _update_conjured_item(item):
