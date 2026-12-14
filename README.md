@@ -25,3 +25,4 @@
 | Day | Topic | Write-up | Code |
 | --- | --- | --- | --- |
 | 4 | Refactoring Legacy Code Safely | [day-04](part-2/day-04-refactoring-legacy-code.md) | [Gilded Rose kata](code/part-2/day-04-gilded-rose/) |
+| 5 | Object-Oriented Design & Dependencies in Python | [day-05](part-2/day-05-object-oriented-design.md) | [Gilded Rose toward small objects](code/part-2/day-05-gilded-rose-small-objects/) |
