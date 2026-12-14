@@ -12,7 +12,8 @@ Daily submissions for the Incubyte COE (track Python-TS-AI, Part 1). Each day is
 - `code/part-1/day-NN-<project>/`: one project per criterion. Do not merge two criteria into one project.
 - `README.md` (root): an index with one row per day, one table per part. Add a row when a day is finished.
 - `part-2/` and `code/part-2/`: the second planner, RevSpring K1 (Python-React), with the same layout as Part 1. See "Part 2" below.
-- Day 4 (`day-04-*`) is SQL/Postgres exercises: a README and a `seed.sql`, no runnable code.
+- Part 1 Day 4 (`code/part-1/day-04-*`) is SQL/Postgres exercises: a README and a `seed.sql`, no runnable code.
+- Part 2 Day 4 (`code/part-2/day-04-gilded-rose`) is the Gilded Rose kata in Python: pytest with branch coverage, `pythonpath = ["."]`. The `Item` class must not be changed (kata rule).
 - Days 7 to 9 are Python projects that call the Gemini API (see "LLM days" below).
 - `.github/workflows/evals.yml` runs the Day 9 extraction evals on every push and pull request.
 - `.github/workflows/day-10.yml` runs the Day 10 unit tests and live evals (pgvector service) on pull requests that touch Day 10, and by hand. No other project is in CI.
