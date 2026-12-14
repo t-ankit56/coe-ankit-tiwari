@@ -53,7 +53,7 @@ Work from `code/part-2/day-04-gilded-rose` with `source venv/bin/activate`.
 The boundaries (11/10, 6/5, 1/0, 49/50, quality 1/0) are where the bugs hide, so each gets its own case.
 
 **Step 1.3 — Prove the net works.**
-- `pytest --cov --cov-report=term-missing` → `gilded_rose.py` must show 100% statements and branches. Add tests for any missed line.
+- `pytest --cov --cov-report=term-missing` → every branch of `update_quality()` must be covered (no partial branches). Add tests for any missed branch. `Item.__repr__` is not update logic, so it may stay uncovered.
 - Break the code on purpose (e.g. change `< 11` to `< 10`, or `quality - 1` to `quality - 2`), confirm a test fails, then `git checkout gilded_rose.py`. Do this for 3 or 4 spots. Note which test caught each one (good material for the CoE reflection).
 
 ---
@@ -106,5 +106,5 @@ Then refactor if the new function duplicates `_update_normal` (e.g. a shared deg
 ## Verification
 
 - `pytest -v` green at every commit (`git rebase -x "cd code/part-2/day-04-gilded-rose && venv/bin/pytest -q" <base>` can re-check the whole history at the end).
-- `pytest --cov --cov-report=term-missing`: 100% branch coverage before Phase 2 starts and after it ends.
+- `pytest --cov --cov-report=term-missing`: every branch of the update logic covered before Phase 2 starts and after it ends.
 - `git log --oneline` reads as the story: tests, then named refactorings, then Conjured test/feat pairs.
