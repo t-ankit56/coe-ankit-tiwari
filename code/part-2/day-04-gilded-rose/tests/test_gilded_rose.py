@@ -125,3 +125,9 @@ def test_conjured_item_loses_two_quality_before_sell_date():
     item = update("Conjured Mana Cake", sell_in=5, quality=10)
 
     assert (item.sell_in, item.quality) == (4, 8)
+
+
+def test_conjured_item_loses_four_quality_after_sell_date():
+    item = update("Conjured Mana Cake", sell_in=0, quality=10)
+
+    assert (item.sell_in, item.quality) == (-1, 6)
