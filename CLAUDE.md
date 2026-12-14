@@ -10,8 +10,10 @@ Daily submissions for the Incubyte COE (track Python-TS-AI, Part 1). Each day is
 
 - `part-1/day-NN-<topic>.md`: the day's write-up. It holds no source code, only links to the code and README. Key learnings, reflection and the AI use section are the author's own words, so do not draft them.
 - `code/part-1/day-NN-<project>/`: one project per criterion. Do not merge two criteria into one project.
-- `README.md` (root): an index with one row per day. Add a row when a day is finished.
-- Day 4 (`day-04-*`) is SQL/Postgres exercises: a README and a `seed.sql`, no runnable code.
+- `README.md` (root): an index with one row per day, one table per part. Add a row when a day is finished.
+- `part-2/` and `code/part-2/`: the second planner, RevSpring K1 (Python-React), with the same layout as Part 1. See "Part 2" below.
+- Part 1 Day 4 (`code/part-1/day-04-*`) is SQL/Postgres exercises: a README and a `seed.sql`, no runnable code.
+- Part 2 Day 4 (`code/part-2/day-04-gilded-rose`) is the Gilded Rose kata in Python: pytest with branch coverage, `pythonpath = ["."]`. The `Item` class must not be changed (kata rule).
 - Days 7 to 9 are Python projects that call the Gemini API (see "LLM days" below).
 - `.github/workflows/evals.yml` runs the Day 9 extraction evals on every push and pull request.
 - `.github/workflows/day-10.yml` runs the Day 10 unit tests and live evals (pgvector service) on pull requests that touch Day 10, and by hand. No other project is in CI.
@@ -78,3 +80,11 @@ The two days differ on purpose:
 - Only commit when asked.
 - `.gitignore` excludes `venv/`, `.venv/`, `__pycache__/`, `.pytest_cache/`, `.idea/`, `.claude/` and `tasks.json`. `node_modules/` and `dist` are ignored inside each TypeScript project's own `.gitignore`.
 - Study guides (such as `day-05-typescript-guide.pdf`) and the submission guidelines live outside the repo, in the parent `~/incubyte/` directory.
+
+## Part 2: RevSpring K1 (Python-React)
+
+Days 4 to 10: Gilded Rose refactoring, OO design, reading the Full Stack FastAPI Template, a FastAPI task tracker with CI, a React and TypeScript task list, connecting React to FastAPI with BEE, and a full-stack capstone.
+
+- Follow only what each day's own section in the planner says. Do not carry rules over from days that are not part of Part 2.
+- Days 9 and 10 use AI through BEE (`/bee:sdd`). Every AI-written test is checked: it must fail before the code exists.
+- One pull request per day.

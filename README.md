@@ -17,3 +17,11 @@
 | 9 | Evals, Observability & LLMOps | [day-09](part-1/day-09-evals-observability-llmops.md) | [Extraction evals and CI](code/part-1/day-09-extraction-evals/) · [RAG tracing with LangSmith](code/part-1/day-09-rag-tracing/) |
 | 10 | Capstone: Document Question Answering Service | [day-10](part-1/day-10-capstone-doc-qa.md) | [Doc QA service over PDFs](code/part-1/day-10-doc-qa-service/) |
 | 11 | Leave Module | [day-11](part-1/day-11-leave-module.md) | [ERP leave module](erp_leave_module/) |
+
+## Part 2 — RevSpring K1 (Python-React)
+
+**Planner:** RevSpring K1 (Python-React) · **Assigned:** 2026-12-11
+
+| Day | Topic | Write-up | Code |
+| --- | --- | --- | --- |
+| 4 | Refactoring Legacy Code Safely | [day-04](part-2/day-04-refactoring-legacy-code.md) | [Gilded Rose kata](code/part-2/day-04-gilded-rose/) |
