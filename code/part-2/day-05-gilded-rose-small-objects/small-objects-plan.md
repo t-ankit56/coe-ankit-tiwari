@@ -13,7 +13,7 @@ The planner's criteria, which this guide maps onto:
 The planner's exercises: compare Day 4 with Sandi Metz's approach in *All the Little Things* and refactor once more toward small objects; write a short note on one OCP example from your own past work.
 
 Ground rules for the whole day:
-- Never change the `Item` class (kata rule). The small objects wrap an `Item`; they do not replace it.
+- Never change the `Item` class (kata rule). The small objects hold an `Item`; they do not replace it.
 - The existing tests are the safety net and do not change during Phase 2. They test through `GildedRose(...).update_quality()` only, so they don't care how the inside is shaped.
 - Run `pytest` after every edit. Commit after every green run, one refactoring per commit, naming it (`refactor: <Refactoring> for <what> (<smell>)`).
 - If a step goes red and the fix isn't obvious in a minute: `git checkout gilded_rose.py` and take a smaller step.
@@ -57,18 +57,19 @@ Note the choice and the reason in `NOTES.md` in your own words. It is material f
 | 3 | same | Replace Function with Command | `class BackstagePass(InventoryItem)`; `_update_backstage_passes` is removed |
 | 4 | same | Replace Function with Command | `class ConjuredItem(InventoryItem)`; `_update_conjured_item` is removed |
 | 5 | Special case handled by a guard clause | Introduce Special Case | `class Sulfuras(InventoryItem)` whose `update()` does nothing; the `continue` goes away |
-| 6 | Conditional picks the class by name (Switch Statements) | Replace Conditional with Polymorphism | a module-level `ITEM_CLASSES = {AGED_BRIE: AgedBrie, ...}` dict and a `_wrap(item)` factory; `update_quality` becomes `for item in self.items: _wrap(item).update()`; the module-level `_increase_quality` / `_decrease_quality` are deleted once nothing calls them |
+| 6 | Conditional picks the class by name (Switch Statements) | Replace Conditional with Polymorphism | a module-level `ITEM_CLASSES = {AGED_BRIE: AgedBrie, ...}` dict and a small factory function that picks the class; `update_quality` calls it and tells the object to `update()`; the module-level `_increase_quality` / `_decrease_quality` are deleted once nothing calls them |
+| 7 | Needless indirection | Inline Function | the factory's lookup moves into `update_quality`, and the factory is removed |
 
 Notes:
-- Conjured matches by prefix (`name.startswith("Conjured")`, Day 4's decision), so a plain dict lookup cannot find it. `_wrap` checks the prefix first, then falls back to `ITEM_CLASSES.get(item.name, NormalItem)`. Write down that this is the one conditional left and why.
-- After step 6, adding a new item type means adding a class and one dict entry. `GildedRose` itself does not change: that is the OCP result to show in the README.
+- Conjured matches by prefix (`name.startswith("Conjured")`, Day 4's decision), so a plain dict lookup cannot find it. The lookup checks the prefix first, then falls back to `ITEM_CLASSES.get(item.name, NormalItem)`. Write down that this is the one conditional left and why.
+- After step 7, adding a new item type means adding a class and one dict entry. `update_quality` does not change: that is the OCP result to show in the README.
 
 ---
 
 ## Phase 3 — Write-up and PR
 
 - `README.md` (project): Starting point (copied from Day 4), Setup/Run, "Day 4 vs Sandi Metz" (Phase 1 table), "Refactoring log" (Phase 2 table with commit hashes), "Adding an item type" (the OCP result), coverage from a real run.
-- `NOTES.md`: one line per design decision (the thin base class over a template, Conjured prefix in `_wrap`).
+- `NOTES.md`: one line per design decision (the thin base class over a template, the Conjured prefix check, the class lookup inside `update_quality`).
 - `part-2/day-05-object-oriented-design.md`: links to code and README; key learnings (single responsibility, dependency inversion, OCP, Tell Don't Ask), the OCP note from your own past work, reflection and AI use are in your own words.
 - Root `README.md`: add the Day 5 row under Part 2.
 - Push the branch and open one PR for the day.

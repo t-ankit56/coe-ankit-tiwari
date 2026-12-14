@@ -6,7 +6,7 @@ The Day 4 Gilded Rose, refactored once more after Sandi Metz's talk *All the Lit
 
 A copy of the finished Day 4 project ([`day-04-gilded-rose`](../day-04-gilded-rose/), as merged in PR #12), committed unchanged as `1cb6463`. Day 4 stays untouched. The 23 Day 4 tests came across too, and they have not changed: they test only through `GildedRose(...).update_quality()`, so they keep passing however the inside is shaped.
 
-The `Item` class must not be changed (a rule of the kata), so the small objects wrap an `Item` rather than replace it.
+The `Item` class must not be changed (a rule of the kata), so the small objects hold an `Item` rather than replace it.
 
 ## Setup
 
@@ -50,21 +50,26 @@ Each step is one commit, with all 23 tests green and the 30-day `texttest_fixtur
 | 3 | `0d3d6ee` | same | Replace Function with Command | `BackstagePass`; `_update_backstage_passes` removed |
 | 4 | `fb46687` | same | Replace Function with Command | `ConjuredItem`; `_update_conjured_item` removed |
 | 5 | `3b8f4e3` | Guard clause for a special case | Introduce Special Case | `Sulfuras`, whose `update()` does nothing; the `continue` removed |
-| 6 | `ef66695` | Switch Statements | Replace Conditional with Polymorphism | `ITEM_CLASSES` dict and `_wrap(item)` factory; the module-level quality helpers removed |
+| 6 | `ef66695` | Switch Statements | Replace Conditional with Polymorphism | `ITEM_CLASSES` dict and a small factory function that picks the class; the module-level quality helpers removed |
+| 7 | `d39d26d` | Needless indirection | Inline Function | the factory's lookup moved into `update_quality`, and the factory removed |
 
-`update_quality()` went from a guard clause plus a four-way `if / elif` to two lines:
+`update_quality()` went from a guard clause plus a four-way `if / elif` on behaviour to a class lookup:
 
 ```python
 def update_quality(self):
     for item in self.items:
-        _wrap(item).update()
+        if item.name.startswith(CONJURED):
+            item_class = ConjuredItem
+        else:
+            item_class = ITEM_CLASSES.get(item.name, NormalItem)
+        item_class(item).update()
 ```
 
-It tells each object to update itself and no longer looks at what kind of item it holds.
+It picks the class, then tells the object to update itself. None of the item rules are in `GildedRose` any more.
 
 ## Adding an item type
 
-A new item type now needs a new class and one entry in `ITEM_CLASSES`. `GildedRose` does not change.
+A new item type now needs a new class and one entry in `ITEM_CLASSES`. `update_quality` does not change.
 
 ```python
 ITEM_CLASSES = {
@@ -72,12 +77,6 @@ ITEM_CLASSES = {
     AGED_BRIE: AgedBrie,
     BACKSTAGE_PASSES: BackstagePass,
 }
-
-
-def _wrap(item):
-    if item.name.startswith(CONJURED):
-        return ConjuredItem(item)
-    return ITEM_CLASSES.get(item.name, NormalItem)(item)
 ```
 
 The one conditional left is the Conjured check: Conjured items match by name prefix (Day 4's decision), which a dict lookup by exact name cannot do. Any name not in the dict is a normal item.
@@ -90,8 +89,8 @@ The same 23 tests as Day 4, unchanged. Every branch is covered (`BrPart 0`). The
 $ pytest --cov --cov-report=term-missing
 Name             Stmts   Miss Branch BrPart  Cover   Missing
 ------------------------------------------------------------
-gilded_rose.py      64      1     20      0    99%   101
+gilded_rose.py      63      1     20      0    99%   100
 ------------------------------------------------------------
-TOTAL               64      1     20      0    99%
-23 passed in 0.02s
+TOTAL               63      1     20      0    99%
+23 passed in 0.01s
 ```
