@@ -14,8 +14,8 @@ class GildedRose(object):
     def update_quality(self):
         for item in self.items:
             if item.name == SULFURAS:
-                continue
-            if item.name == AGED_BRIE:
+                Sulfuras(item).update()
+            elif item.name == AGED_BRIE:
                 AgedBrie(item).update()
             elif item.name == BACKSTAGE_PASSES:
                 BackstagePass(item).update()
@@ -79,6 +79,12 @@ class ConjuredItem(InventoryItem):
         if self.item.sell_in < 0:
             self._decrease_quality()
             self._decrease_quality()
+
+
+class Sulfuras(InventoryItem):
+
+    def update(self):
+        pass
 
 
 def _increase_quality(item):
