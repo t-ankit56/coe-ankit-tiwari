@@ -41,3 +41,9 @@ def test_aged_brie_gains_one_quality_before_sell_date():
     item = update("Aged Brie", sell_in=5, quality=10)
 
     assert (item.sell_in, item.quality) == (4, 11)
+
+
+def test_aged_brie_quality_never_rises_above_fifty():
+    item = update("Aged Brie", sell_in=5, quality=50)
+
+    assert (item.sell_in, item.quality) == (4, 50)
