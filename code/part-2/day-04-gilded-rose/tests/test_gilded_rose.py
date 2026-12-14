@@ -59,3 +59,9 @@ def test_aged_brie_quality_stops_at_fifty_when_gaining_twice():
     item = update("Aged Brie", sell_in=0, quality=49)
 
     assert (item.sell_in, item.quality) == (-1, 50)
+
+
+def test_sulfuras_never_changes():
+    item = update("Sulfuras, Hand of Ragnaros", sell_in=5, quality=80)
+
+    assert (item.sell_in, item.quality) == (5, 80)
