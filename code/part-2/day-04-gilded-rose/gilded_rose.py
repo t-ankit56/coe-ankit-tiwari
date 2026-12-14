@@ -36,6 +36,9 @@ def _update_conjured_item(item):
     _decrease_quality(item)
     _decrease_quality(item)
     item.sell_in = item.sell_in - 1
+    if item.sell_in < 0:
+        _decrease_quality(item)
+        _decrease_quality(item)
 
 
 def _update_aged_brie(item):
