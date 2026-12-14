@@ -3,6 +3,7 @@
 AGED_BRIE = "Aged Brie"
 BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
 SULFURAS = "Sulfuras, Hand of Ragnaros"
+CONJURED = "Conjured"
 
 
 class GildedRose(object):
@@ -18,6 +19,8 @@ class GildedRose(object):
                 _update_aged_brie(item)
             elif item.name == BACKSTAGE_PASSES:
                 _update_backstage_passes(item)
+            elif item.name.startswith(CONJURED):
+                _update_conjured_item(item)
             else:
                 _update_normal_item(item)
 
@@ -27,6 +30,12 @@ def _update_normal_item(item):
     item.sell_in = item.sell_in - 1
     if item.sell_in < 0:
         _decrease_quality(item)
+
+
+def _update_conjured_item(item):
+    _decrease_quality(item)
+    _decrease_quality(item)
+    item.sell_in = item.sell_in - 1
 
 
 def _update_aged_brie(item):
