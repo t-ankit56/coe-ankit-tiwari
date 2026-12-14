@@ -137,3 +137,9 @@ def test_conjured_item_quality_never_drops_below_zero():
     item = update("Conjured Mana Cake", sell_in=5, quality=1)
 
     assert (item.sell_in, item.quality) == (4, 0)
+
+
+def test_conjured_item_quality_never_drops_below_zero_after_sell_date():
+    item = update("Conjured Mana Cake", sell_in=0, quality=3)
+
+    assert (item.sell_in, item.quality) == (-1, 0)
