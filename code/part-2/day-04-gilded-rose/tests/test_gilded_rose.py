@@ -23,3 +23,9 @@ def test_normal_item_loses_two_quality_on_sell_date():
     item = update("foo", sell_in=0, quality=10)
 
     assert (item.sell_in, item.quality) == (-1, 8)
+
+
+def test_normal_item_loses_two_quality_after_sell_date():
+    item = update("foo", sell_in=-1, quality=10)
+
+    assert (item.sell_in, item.quality) == (-2, 8)
