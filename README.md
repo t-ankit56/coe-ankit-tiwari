@@ -26,3 +26,4 @@
 | --- | --- | --- | --- |
 | 4 | Refactoring Legacy Code Safely | [day-04](part-2/day-04-refactoring-legacy-code.md) | [Gilded Rose kata](code/part-2/day-04-gilded-rose/) |
 | 5 | Object-Oriented Design & Dependencies in Python | [day-05](part-2/day-05-object-oriented-design.md) | [Gilded Rose toward small objects](code/part-2/day-05-gilded-rose-small-objects/) |
+| 6 | Reading & Reviewing Real FastAPI Code | [day-06](part-2/day-06-reading-fastapi.md) | [Full Stack FastAPI Template](https://github.com/fastapi/full-stack-fastapi-template) (read, not changed) |
